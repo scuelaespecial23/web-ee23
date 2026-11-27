@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lato, Source_Sans_3 } from "next/font/google";
+import { Nunito, Quicksand } from "next/font/google";
 import Script from "next/script";
 
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -10,16 +10,16 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 import "./globals.css";
 
-const lato = Lato({
+const quicksand = Quicksand({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  weight: ["500", "600", "700"],
 });
 
-const sourceSans = Source_Sans_3({
+const nunito = Nunito({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "600", "700", "800"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.escuelaespecial23.com";
@@ -85,7 +85,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${lato.variable} ${sourceSans.variable} antialiased`}>
+      <body className={`${quicksand.variable} ${nunito.variable} antialiased`}>
         <Script id="theme-init" strategy="beforeInteractive">
           {`(function(){try{var key='ee23_theme';var s=localStorage.getItem(key);var t=(s==='dark'||s==='light')?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}})();`}
         </Script>

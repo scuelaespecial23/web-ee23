@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Flower2, Heart, Sparkles, Star } from "lucide-react";
 
 import { GaleriaPreview } from "@/components/galeria-preview";
 import { NovedadesPreview } from "@/components/novedades-preview";
@@ -101,61 +102,12 @@ export default function Home() {
           </div>
         </div>
 
-        <section data-reveal className="audiovisualesYoutube surface-hover rounded-3xl border border-brand-dark/10 bg-surface/95 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8 md:mt-30">
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-            <div className="space-y-4">
-              <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Canal EE23</p>
-              <h2 className="text-2xl font-black text-brand-dark sm:text-3xl">
-                Producciones audiovisuales de estudiantes y docentes
-              </h2>
-              <p className="text-sm leading-relaxed text-brand-dark/80 sm:text-base">
-                Este espacio reúne videos creados en proyectos pedagógicos y experiencias institucionales.
-                Es una propuesta propia del canal de YouTube de la escuela, complementaria a novedades y
-                galería.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={contactoInstitucional.youtubeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="chip-hover rounded-full border border-red-500/55 bg-red-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-600"
-                >
-                  Ver canal @escuela.especial23
-                </a>
-                <TransitionLink
-                  href="/canal"
-                  className="chip-hover rounded-full border border-brand-dark/20 px-4 py-2 text-sm font-semibold text-brand-dark transition hover:bg-brand-dark hover:text-white"
-                >
-                  Abrir seccion Canal
-                </TransitionLink>
-                <TransitionLink
-                  href="/novedades"
-                  className="chip-hover rounded-full border border-brand-dark/20 px-4 py-2 text-sm font-semibold text-brand-dark transition hover:bg-brand-dark hover:text-white"
-                >
-                  Ver novedades institucionales
-                </TransitionLink>
-              </div>
-            </div>
-
-            <article className="overflow-hidden rounded-2xl border border-brand-dark/10 bg-brand-dark p-3 shadow-[0_8px_20px_rgba(75,56,49,0.10)]">
-              <iframe
-                title="Canal de YouTube Escuela Especial N 23"
-                src="https://www.youtube.com/embed/videoseries?list=UUpwpsXvwzzjAYT7bDAJj7Q"
-                className="h-64 w-full rounded-xl sm:h-72"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </article>
-          </div>
-        </section>
-
         <section
           id="sobre-nosotros"
           data-reveal
-          className="surface-hover rounded-3xl border border-brand-dark/10 bg-surface/95 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8"
+          className="school-section surface-hover overflow-hidden rounded-[2.5rem] border border-brand-dark/10 bg-surface/95 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8 md:mt-30"
         >
+          <Flower2 aria-hidden="true" className="school-decoration -right-5 -top-5 h-28 w-28 rotate-12 text-[#ed9fbd] sm:h-36 sm:w-36" strokeWidth={1.2} />
           <div className="grid gap-7 lg:grid-cols-[1.3fr_1fr]">
             <div className="space-y-4">
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Sobre nosotros</p>
@@ -201,7 +153,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section data-reveal className="space-y-4">
+        <section data-reveal className="school-section space-y-4">
+          <Star aria-hidden="true" className="school-decoration -right-2 -top-5 h-16 w-16 rotate-12 text-[#e9a52c]" strokeWidth={1.3} />
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">
@@ -220,7 +173,8 @@ export default function Home() {
           <GaleriaPreview cantidad={3} />
         </section>
 
-        <section data-reveal className="space-y-4">
+        <section data-reveal className="school-section space-y-4">
+          <Sparkles aria-hidden="true" className="school-decoration right-2 -top-6 h-16 w-16 text-[#8d9fdb]" strokeWidth={1.3} />
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">
@@ -242,9 +196,10 @@ export default function Home() {
         <section
           id="contacto"
           data-reveal
-          className="space-y-4"
+          className="school-section space-y-4"
         >
-          <div className="surface-hover grid gap-6 lg:grid-cols-[1.2fr_1fr] rounded-3xl border border-brand-dark/10 bg-surface/95 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8 ">
+          <Heart aria-hidden="true" className="school-decoration -left-3 -top-5 h-16 w-16 -rotate-12 text-[#ed8d9f]" strokeWidth={1.3} />
+          <div className="surface-hover grid gap-6 lg:grid-cols-[1.2fr_1fr] rounded-[2.5rem] border border-brand-dark/10 bg-surface/95 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8 ">
             <div className="space-y-4">
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Contacto</p>
               <h2 className="text-2xl font-black text-brand-dark sm:text-3xl">Canales directos de la escuela</h2>

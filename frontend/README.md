@@ -46,9 +46,8 @@ Para el formulario de contacto configurar:
 
 Nota operativa contacto: el endpoint `POST /api/contact` aplica controles anti-spam (honeypot, tiempo minimo de completado y limite por IP).
 
-Setup completo de admin, Firebase, Cloudinary e IA en:
+Reglas de Firestore de referencia:
 
-- `./firebase-admin-setup.md`
 - `./firestore.rules`
 
 ## Verificacion

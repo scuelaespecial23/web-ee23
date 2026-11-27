@@ -34,7 +34,6 @@ Configurar en Vercel (y local) las variables del frontend:
 Referencia completa en:
 
 - `frontend/.env.example`
-- `frontend/firebase-admin-setup.md`
 - `frontend/firestore.rules`
 
 ## Desarrollo local

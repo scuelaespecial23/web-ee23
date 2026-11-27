@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f2ee;
-  --surface: #ffffff;
-  --text: #2f2622;
-  --brand-dark: #4b3831;
-  --brand-main: #ca4213;
-  --brand-soft: #f98c45;
+  --background: #fff8f1;
+  --surface: #fffefa;
+  --text: #49322f;
+  --brand-dark: #49322f;
+  --brand-main: #b83d10;
+  --brand-soft: #92310e;
   --neutral: #cbcbcb;
   --sky: #c5e4e7;
-  --bg-gradient: radial-gradient(circle at 0% 0%, #c5e4e7 0%, #f6f2ee 45%, #f6f2ee 100%);
+  --bg-gradient: radial-gradient(ellipse at 4% 5%, #cceced 0%, transparent 32%), radial-gradient(ellipse at 95% 25%, #f9dce7 0%, transparent 30%), radial-gradient(ellipse at 15% 70%, #fff0bc 0%, transparent 30%), #fff8f1;
 }
 
 :root[data-theme="dark"] {
-  --background: #191a1e;
-  --surface: #232730;
-  --text: #ece8e3;
-  --brand-dark: #2c333d;
-  --brand-main: #e88538;
-  --brand-soft: #b95f34;
+  --background: #211e29;
+  --surface: #302a35;
+  --text: #fff1e9;
+  --brand-dark: #302a35;
+  --brand-main: #bd4819;
+  --brand-soft: #963711;
   --neutral: #85858f;
   --sky: #61353b;
-  --bg-gradient: radial-gradient(circle at 0% 0%, #61353b 0%, #232730 45%, #191a1e 100%);
+  --bg-gradient: radial-gradient(ellipse at 4% 5%, #294950 0%, transparent 32%), radial-gradient(ellipse at 95% 25%, #503448 0%, transparent 30%), radial-gradient(ellipse at 15% 70%, #50402d 0%, transparent 30%), #211e29;
 }
 
 @theme inline {
@@ -44,6 +44,30 @@ body {
 
 .bg-app {
   background: var(--bg-gradient);
+}
+
+.school-decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.23;
+}
+
+:root[data-theme="dark"] .school-decoration {
+  opacity: 0.3;
+}
+
+.school-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.school-section > :not(.school-decoration) {
+  position: relative;
+}
+
+.school-header {
+  border-image: linear-gradient(90deg, #f28a37, #f5d454, #81ccd0, #d6a8de, #f28a37) 1;
 }
 
 .admin-shell {
@@ -199,6 +223,11 @@ body {
 
 :root[data-theme="dark"] [class*="text-brand-dark"] {
   color: rgba(236, 232, 227, 0.92) !important;
+}
+
+:root[data-theme="dark"] .text-brand-main,
+:root[data-theme="dark"] .admin-kicker {
+  color: #ffb17d;
 }
 
 :root[data-theme="dark"] [class*="border-brand-dark"] {

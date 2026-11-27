@@ -20,7 +20,7 @@ export function SiteHeader() {
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-dark/10 bg-surface/90 backdrop-blur">
+    <header className="school-header sticky top-0 z-40 border-b-2 bg-surface/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <TransitionLink href="/" className="flex items-center gap-2 sm:gap-3">
           <Image
