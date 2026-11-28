@@ -28,8 +28,8 @@ export default function Home() {
   ];
 
   return (
-    <main className="page-enter bg-app">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-8 sm:px-8 sm:py-12">
+    <main className="home-page page-enter">
+      <div className="mx-auto flex max-w-6xl flex-col gap-16 px-5 py-8 sm:gap-20 sm:px-8 sm:py-12">
         <div
           data-reveal
           className="relative rounded-3xl bg-brand-dark text-white shadow-[0_24px_50px_rgba(78,56,49,0.28)]"
@@ -48,7 +48,7 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-linear-to-r from-black/80 via-brand-dark/65 to-transparent" />
             <div className="relative flex min-h-135 items-center p-5 sm:p-10 lg:p-12">
-              <div className="w-full max-w-xl rounded-2xl border border-white/18 bg-black/25 p-6 backdrop-blur-[1.5px] sm:p-7">
+              <div className="w-full max-w-xl px-1 py-6 sm:px-3">
                 <p className="fade-up text-lg font-bold tracking-wide text-white/90 uppercase">Bienvenidos al</p>
                 <h1 className="fade-up delay-1 mt-1 text-5xl leading-[0.95] font-black sm:text-6xl">CEE N 23</h1>
                 <p className="fade-up delay-2 mt-5 text-xl font-semibold text-white/95">
@@ -57,7 +57,7 @@ export default function Home() {
                 <div className="fade-up delay-3 mt-7 flex flex-wrap gap-3">
                   <TransitionLink
                     href="/sobre-nosotros"
-                    className="cta-pop rounded-full bg-brand-main px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-soft"
+                    className="rounded-full bg-brand-main px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-soft"
                   >
                     Conocé la institución
                   </TransitionLink>
@@ -73,8 +73,8 @@ export default function Home() {
               </div>
             </div>
           </section>
-          <div className="cardsBanner hidden md:absolute md:inset-x-0 md:-bottom-26 md:z-10 md:block md:px-6 md:pb-6">
-            <div className="grid gap-3 rounded-2xl border border-brand-dark/10 bg-surface p-4 text-brand-dark shadow-[0_14px_30px_rgba(75,56,49,0.12)] sm:grid-cols-2 lg:grid-cols-4 sm:p-6">
+          <div className="hidden md:absolute md:inset-x-0 md:-bottom-24 md:z-10 md:block md:px-6">
+            <div className="grid gap-5 rounded-[1.75rem] border border-brand-dark/10 bg-surface px-6 py-6 text-brand-dark shadow-[0_14px_30px_rgba(75,56,49,0.10)] sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
               {[
                 {
                   titulo: "Inclusión y respeto",
@@ -93,7 +93,7 @@ export default function Home() {
                   texto: "Fortalecemos habilidades para la vida cotidiana y comunitaria.",
                 },
               ].map((item) => (
-                <article key={item.titulo} className="rounded-xl border border-brand-dark/10 bg-white/80 p-4">
+                <article key={item.titulo} className="border-l-2 border-brand-main/30 pl-4 lg:mr-4">
                   <h3 className="text-base font-extrabold">{item.titulo}</h3>
                   <p className="mt-2 text-sm text-brand-dark/80">{item.texto}</p>
                 </article>
@@ -105,13 +105,13 @@ export default function Home() {
         <section
           id="sobre-nosotros"
           data-reveal
-          className="school-section surface-hover overflow-hidden rounded-[2.5rem] border border-brand-dark/10 bg-surface/95 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8 md:mt-30"
+          className="school-section home-intro overflow-hidden rounded-[2rem] border border-brand-dark/10 p-7 sm:p-10 md:mt-24 lg:p-12"
         >
           <Flower2 aria-hidden="true" className="school-decoration -right-5 -top-5 h-28 w-28 rotate-12 text-[#ed9fbd] sm:h-36 sm:w-36" strokeWidth={1.2} />
-          <div className="grid gap-7 lg:grid-cols-[1.3fr_1fr]">
-            <div className="space-y-4">
+          <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+            <div className="max-w-xl space-y-5">
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Sobre nosotros</p>
-              <h2 className="text-2xl font-black text-brand-dark sm:text-3xl">
+              <h2 className="text-3xl font-bold leading-tight text-brand-dark sm:text-4xl">
                 Educación especial pública, cercana y territorial
               </h2>
               <p className="text-sm leading-relaxed text-brand-dark/80 sm:text-base">
@@ -130,20 +130,20 @@ export default function Home() {
               </TransitionLink>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              <article className="surface-hover rounded-2xl border border-brand-dark/12 bg-white/70 p-4">
+            <div className="grid gap-5 self-center sm:grid-cols-2 lg:grid-cols-1">
+              <article className="border-l-2 border-[#e88d52] pl-4">
                 <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Enfoque</p>
                 <p className="mt-2 text-sm text-brand-dark/80">
                   Acompañamiento personalizado y contenidos adaptados a cada estudiante.
                 </p>
               </article>
-              <article className="surface-hover rounded-2xl border border-brand-dark/12 bg-white/70 p-4">
+              <article className="border-l-2 border-[#7dbfc5] pl-4">
                 <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Comunidad</p>
                 <p className="mt-2 text-sm text-brand-dark/80">
                   Trabajo conjunto con familias, equipos y redes locales para sostener cada proceso.
                 </p>
               </article>
-              <article className="surface-hover rounded-2xl border border-brand-dark/12 bg-white/70 p-4 sm:col-span-2 lg:col-span-1">
+              <article className="border-l-2 border-[#bd91ca] pl-4 sm:col-span-2 lg:col-span-1">
                 <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Accesibilidad</p>
                 <p className="mt-2 text-sm text-brand-dark/80">
                   Entorno institucional accesible y propuestas que fortalecen autonomía para la vida diaria.
@@ -154,7 +154,7 @@ export default function Home() {
         </section>
 
         <section data-reveal className="school-section space-y-4">
-          <Star aria-hidden="true" className="school-decoration -right-2 -top-5 h-16 w-16 rotate-12 text-[#e9a52c]" strokeWidth={1.3} />
+          <Star aria-hidden="true" className="school-decoration -right-1 -top-10 h-10 w-10 rotate-12 text-[#dc9a25] sm:h-14 sm:w-14" strokeWidth={1.3} />
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">
@@ -174,7 +174,7 @@ export default function Home() {
         </section>
 
         <section data-reveal className="school-section space-y-4">
-          <Sparkles aria-hidden="true" className="school-decoration right-2 -top-6 h-16 w-16 text-[#8d9fdb]" strokeWidth={1.3} />
+          <Sparkles aria-hidden="true" className="school-decoration right-2 -top-10 h-10 w-10 text-[#8d9fdb] sm:h-14 sm:w-14" strokeWidth={1.3} />
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">
@@ -198,8 +198,8 @@ export default function Home() {
           data-reveal
           className="school-section space-y-4"
         >
-          <Heart aria-hidden="true" className="school-decoration -left-3 -top-5 h-16 w-16 -rotate-12 text-[#ed8d9f]" strokeWidth={1.3} />
-          <div className="surface-hover grid gap-6 lg:grid-cols-[1.2fr_1fr] rounded-[2.5rem] border border-brand-dark/10 bg-surface/95 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8 ">
+          <Heart aria-hidden="true" className="school-decoration -right-2 -top-8 h-14 w-14 rotate-12 text-[#df8098]" strokeWidth={1.3} />
+          <div className="grid gap-8 rounded-[2rem] border border-brand-dark/10 bg-surface p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr]">
             <div className="space-y-4">
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Contacto</p>
               <h2 className="text-2xl font-black text-brand-dark sm:text-3xl">Canales directos de la escuela</h2>
@@ -253,7 +253,7 @@ export default function Home() {
         </section>
 
         <section id="alcance" data-reveal className="space-y-4">
-          <div className="surface-hover rounded-3xl border border-brand-dark/10 bg-surface/95 p-6 shadow-[0_10px_24px_rgba(75,56,49,0.07)] sm:p-7">
+          <div className="border-l-4 border-brand-main/40 pl-5 sm:pl-7">
             <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Alcance territorial</p>
             <h2 className="mt-2 text-2xl font-black text-brand-dark sm:text-3xl">Región Sur y localidades acompañadas</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-brand-dark/80 sm:text-base">
@@ -262,12 +262,11 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 relative" id="regiones">
-            {localidades.map((localidad, idx) => (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" id="regiones">
+            {localidades.map((localidad) => (
               <article
                 key={localidad}
-                className="surface-hover rounded-2xl border border-brand-dark/12 bg-surface p-4 shadow-[0_8px_20px_rgba(75,56,49,0.06)]"
-                style={{ animationDelay: `${0.08 * idx}s` }}
+                className="rounded-2xl border border-brand-dark/10 bg-surface/80 px-5 py-4"
               >
                 <p className="text-[11px] font-bold tracking-[0.13em] text-brand-main uppercase">Localidad</p>
                 <h3 className="mt-2 text-lg font-extrabold text-brand-dark">{localidad}</h3>

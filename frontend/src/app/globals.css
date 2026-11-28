@@ -49,12 +49,12 @@ body {
 .school-decoration {
   position: absolute;
   pointer-events: none;
-  z-index: 0;
-  opacity: 0.23;
+  z-index: 1;
+  opacity: 0.55;
 }
 
 :root[data-theme="dark"] .school-decoration {
-  opacity: 0.3;
+  opacity: 0.65;
 }
 
 .school-section {
@@ -64,6 +64,37 @@ body {
 
 .school-section > :not(.school-decoration) {
   position: relative;
+  z-index: 2;
+}
+
+.home-page {
+  background:
+    radial-gradient(ellipse 38rem 32rem at 0 30rem, #cceced 0%, transparent 75%),
+    radial-gradient(ellipse 35rem 30rem at 100% 72rem, #f9dce7 0%, transparent 75%),
+    radial-gradient(ellipse 38rem 30rem at 0 120rem, #fff0bc 0%, transparent 75%),
+    var(--background);
+}
+
+:root[data-theme="dark"] .home-page {
+  background:
+    radial-gradient(ellipse 38rem 32rem at 0 30rem, #294950 0%, transparent 75%),
+    radial-gradient(ellipse 35rem 30rem at 100% 72rem, #503448 0%, transparent 75%),
+    radial-gradient(ellipse 38rem 30rem at 0 120rem, #50402d 0%, transparent 75%),
+    var(--background);
+}
+
+.home-intro {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(240, 178, 201, 0.24), transparent 38%),
+    radial-gradient(ellipse at 0% 100%, rgba(144, 210, 211, 0.22), transparent 48%),
+    var(--surface);
+}
+
+:root[data-theme="dark"] .home-intro {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(190, 103, 143, 0.2), transparent 42%),
+    radial-gradient(ellipse at 0% 100%, rgba(81, 159, 166, 0.16), transparent 48%),
+    var(--surface);
 }
 
 .school-header {
