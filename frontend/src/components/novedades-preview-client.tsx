@@ -160,7 +160,7 @@ export function NovedadesPreviewClient({ initialNovedades, headingLevel }: Props
         {novedades.map((novedad, idx) => (
           <article
             key={novedad.id}
-            className="surface-hover card-lift group relative overflow-hidden rounded-2xl border border-brand-dark/10 bg-surface p-5 shadow-[0_8px_20px_rgba(75,56,49,0.06)]"
+            className="school-paper surface-hover card-lift group relative overflow-hidden rounded-2xl border border-brand-dark/10 p-5 shadow-[0_8px_20px_rgba(75,56,49,0.06)]"
           >
             {esAdmin ? (
               <div className="absolute top-3 right-3 z-10 flex gap-2">

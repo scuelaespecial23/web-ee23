@@ -1,11 +1,14 @@
 "use client";
 
+import { Sparkles, Star } from "lucide-react";
+
 import Image from "next/image";
 import { onAuthStateChanged } from "firebase/auth";
 import { Timestamp, doc, setDoc } from "firebase/firestore";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { GaleriaMiniatura } from "@/components/galeria-miniatura";
 import { postAdminAction } from "@/lib/admin-api";
 import { esEmailAdmin } from "@/lib/admin-auth";
 import { extractCloudinaryPublicId } from "@/lib/cloudinary-utils";
@@ -33,8 +36,7 @@ type Props = {
 export function GaleriaPageClient({ initialFotos }: Props) {
   const [filtro, setFiltro] = useState<Filtro>("Todas");
   const [fotosBase, setFotosBase] = useState<FotoGaleria[]>(initialFotos);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const visor = useRef<HTMLDialogElement>(null);
   const [fotoActiva, setFotoActiva] = useState<FotoGaleria | null>(null);
   const [esAdmin, setEsAdmin] = useState(false);
   const [eliminandoId, setEliminandoId] = useState<string | null>(null);
@@ -43,8 +45,6 @@ export function GaleriaPageClient({ initialFotos }: Props) {
 
   useEffect(() => {
     setFotosBase(initialFotos);
-    setLoading(false);
-    setError(null);
   }, [initialFotos]);
 
   const fotos = useMemo(() => {
@@ -52,18 +52,10 @@ export function GaleriaPageClient({ initialFotos }: Props) {
     return fotosBase.filter((foto) => foto.categoria === filtro);
   }, [filtro, fotosBase]);
 
-  useEffect(() => {
-    if (!fotoActiva) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setFotoActiva(null);
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [fotoActiva]);
+  const indiceActivo = fotos.findIndex((foto) => foto.id === fotoActiva?.id);
+  const cambiarFoto = (paso: number) => {
+    if (fotos.length) setFotoActiva(fotos[(indiceActivo + paso + fotos.length) % fotos.length]);
+  };
 
   useEffect(() => {
     const off = onAuthStateChanged(auth, (user) => {
@@ -160,17 +152,10 @@ export function GaleriaPageClient({ initialFotos }: Props) {
 
   return (
     <main className="page-enter bg-app px-5 py-10 sm:px-8">
-      <div className="mx-auto max-w-6xl space-y-7">
-        <section data-reveal className="rounded-3xl border border-brand-dark/10 bg-surface p-6 sm:p-8">
-          <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Galeria institucional</p>
-          <h1 className="mt-2 text-3xl font-black text-brand-dark sm:text-4xl">
-            Imagenes del trabajo pedagogico y comunitario
-          </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-brand-dark/80 sm:text-base">
-            Registro visual de propuestas de aula, actividades territoriales y actos que forman parte de
-            la vida institucional de la Escuela Especial N 23.
-          </p>
-        </section>
+      <div className="school-section mx-auto max-w-6xl space-y-7">
+        <Star aria-hidden="true" className="school-decoration -top-5 right-0 size-16 rotate-12 text-[#dc9a25] sm:size-24" strokeWidth={1.1} />
+        <Sparkles aria-hidden="true" className="school-decoration -bottom-6 left-[32%] size-10 text-[#8d9fdb]" strokeWidth={1.3} />
+        <h1 className="text-3xl font-black text-brand-dark sm:text-4xl">Galería institucional</h1>
 
         <section data-reveal className="flex flex-wrap gap-2">
           {filtros.map((opcion) => (
@@ -178,6 +163,7 @@ export function GaleriaPageClient({ initialFotos }: Props) {
               key={opcion}
               type="button"
               onClick={() => setFiltro(opcion)}
+              aria-pressed={filtro === opcion}
               className={`chip-hover rounded-full px-4 py-2 text-sm font-semibold transition ${filtro === opcion
                 ? "bg-brand-main text-white"
                 : "border border-brand-dark/15 bg-surface text-brand-dark hover:bg-brand-dark/5"
@@ -188,34 +174,16 @@ export function GaleriaPageClient({ initialFotos }: Props) {
           ))}
         </section>
 
-        <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {loading
-            ? Array.from({ length: 6 }).map((_, idx) => (
-              <article
-                key={`galeria-sk-${idx}`}
-                className="overflow-hidden rounded-2xl border border-brand-dark/10 bg-surface p-4 shadow-[0_8px_20px_rgba(75,56,49,0.08)]"
-              >
-                <div className="h-52 animate-pulse rounded-xl bg-brand-dark/10" />
-                <div className="mt-4 h-3 w-24 animate-pulse rounded bg-brand-dark/10" />
-                <div className="mt-3 h-5 w-5/6 animate-pulse rounded bg-brand-dark/10" />
-                <div className="mt-3 h-3.5 w-11/12 animate-pulse rounded bg-brand-dark/10" />
-              </article>
-            ))
-            : null}
-          {error ? (
-            <article className="rounded-2xl border border-brand-main/25 bg-brand-main/5 p-4 text-sm text-brand-dark">
-              {error}
-            </article>
-          ) : null}
-          {!loading && !error && fotos.length === 0 ? (
-            <article className="rounded-2xl border border-brand-dark/15 bg-surface p-4 text-sm text-brand-dark/75">
-              Aun no hay imagenes publicadas en la galeria.
-            </article>
-          ) : null}
-          {!loading && !error ? fotos.map((foto) => (
+        <section className="grid grid-cols-2 gap-2 md:grid-cols-3">
+          {!fotos.length && (
+            <p className="col-span-full py-8 text-center text-brand-dark/75">
+              {filtro === "Todas" ? "Aún no hay fotos publicadas." : "No hay fotos en esta categoría."}
+            </p>
+          )}
+          {fotos.map((foto) => (
             <article
               key={foto.id}
-              className="surface-hover card-lift group relative overflow-hidden rounded-2xl border border-brand-dark/10 bg-surface shadow-[0_8px_20px_rgba(75,56,49,0.08)]"
+              className="relative"
             >
               {esAdmin ? (
                 <>
@@ -251,53 +219,47 @@ export function GaleriaPageClient({ initialFotos }: Props) {
               ) : null}
               <button
                 type="button"
-                onClick={() => setFotoActiva(foto)}
-                className="block w-full cursor-zoom-in"
+                onClick={() => {
+                  setFotoActiva(foto);
+                  visor.current?.showModal();
+                }}
+                className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl bg-surface"
                 aria-label={`Ampliar imagen: ${foto.titulo}`}
               >
-                <Image
-                  src={foto.src}
-                  alt={foto.titulo}
-                  width={1000}
-                  height={700}
-                  className="h-52 w-full object-cover"
-                />
+                <GaleriaMiniatura foto={foto} />
               </button>
-              <div className="space-y-2 p-4">
-                <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">{foto.categoria}</p>
-                <h2 className="text-lg font-extrabold text-brand-dark">{foto.titulo}</h2>
-                <p className="text-sm text-brand-dark/80">{foto.descripcion}</p>
-              </div>
             </article>
-          )) : null}
+          ))}
         </section>
       </div>
 
-      {fotoActiva ? (
-        <div
-          className="lightbox-fade fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-8 backdrop-blur-[2px]"
-          onClick={() => setFotoActiva(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={fotoActiva.titulo}
-        >
-          <div
-            className="lightbox-zoom relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-[0_24px_50px_rgba(0,0,0,0.45)]"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setFotoActiva(null)}
-              className="absolute top-3 right-3 z-10 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white transition hover:bg-black/75"
-            >
-              Cerrar
-            </button>
-            <div className="relative h-[62vh] min-h-[280px] w-full">
-              <Image src={fotoActiva.src} alt={fotoActiva.titulo} fill className="object-contain" />
-            </div>
+      <dialog
+        ref={visor}
+        aria-label="Visor de fotos"
+        className="fixed inset-0 m-auto w-[94vw] max-w-5xl rounded-xl bg-black text-white backdrop:bg-black/85"
+        onClose={() => setFotoActiva(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) visor.current?.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") cambiarFoto(-1);
+          if (event.key === "ArrowRight") cambiarFoto(1);
+        }}
+      >
+        {fotoActiva && <>
+          <div className="flex items-center justify-between px-4 py-2">
+            <span aria-live="polite">{indiceActivo + 1} de {fotos.length}</span>
+            <button type="button" onClick={() => visor.current?.close()} className="rounded px-3 py-2">Cerrar</button>
           </div>
-        </div>
-      ) : null}
+          <div className="relative h-[68dvh]">
+            <Image src={fotoActiva.src} alt={fotoActiva.descripcion.trim() || fotoActiva.titulo} fill sizes="(min-width: 1090px) 1024px, 94vw" className="object-contain" />
+          </div>
+          {fotos.length > 1 && <div className="flex justify-between px-4 py-2">
+            <button type="button" onClick={() => cambiarFoto(-1)} className="rounded px-3 py-2">← Anterior</button>
+            <button type="button" onClick={() => cambiarFoto(1)} className="rounded px-3 py-2">Siguiente →</button>
+          </div>}
+        </>}
+      </dialog>
 
       {editandoFoto ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4" onClick={() => setEditandoFoto(null)}>

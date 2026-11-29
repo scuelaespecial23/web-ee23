@@ -1,3 +1,4 @@
+import { Music2, Waves } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -27,8 +28,10 @@ export default async function CanalPage({ searchParams }: Props) {
 
   return (
     <main className="page-enter bg-app px-5 py-10 sm:px-8">
-      <div className="mx-auto max-w-6xl space-y-6">
-        <section data-reveal className="rounded-3xl border border-brand-dark/10 bg-surface p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8">
+      <div className="school-section mx-auto max-w-6xl space-y-6">
+        <Music2 aria-hidden="true" className="school-decoration -top-4 right-[8%] size-24 rotate-12 text-[#bd91ca] sm:size-36" strokeWidth={1} />
+        <Waves aria-hidden="true" className="school-decoration bottom-12 left-[8%] size-14 -rotate-6 text-[#7dbfc5]" strokeWidth={1.2} />
+        <section data-reveal className="school-paper rounded-3xl border border-brand-dark/10 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8">
           <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Canal EE23</p>
           <h1 className="mt-2 text-3xl font-black text-brand-dark sm:text-4xl">Audiovisuales de estudiantes y docentes</h1>
           <p className="mt-3 max-w-3xl text-sm text-brand-dark/80 sm:text-base">
@@ -62,7 +65,7 @@ export default async function CanalPage({ searchParams }: Props) {
           {items.length ? (
             <div className="grid gap-4 md:grid-cols-2">
               {items.map((item) => (
-                <article key={item.id} className="surface-hover overflow-hidden rounded-2xl border border-brand-dark/10 bg-surface shadow-[0_8px_20px_rgba(75,56,49,0.08)]">
+                <article key={item.id} className="school-paper surface-hover overflow-hidden rounded-2xl border border-brand-dark/10 shadow-[0_8px_20px_rgba(75,56,49,0.08)]">
                   <div className="relative aspect-video bg-brand-dark/15">
                     {item.youtubeVideoId ? (
                       <iframe
@@ -105,7 +108,7 @@ export default async function CanalPage({ searchParams }: Props) {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-brand-dark/10 bg-surface p-6 text-sm text-brand-dark/80">
+            <div className="school-paper rounded-2xl border border-brand-dark/10 p-6 text-sm text-brand-dark/80">
               Aun no hay videos publicados en esta sección.
             </div>
           )}

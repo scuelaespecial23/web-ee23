@@ -1,23 +1,36 @@
 "use client";
 
+import { onAuthStateChanged } from "firebase/auth";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { TransitionLink } from "@/components/transition-link";
+import { esEmailAdmin } from "@/lib/admin-auth";
+import { auth } from "@/lib/firebase";
 
-const enlaces = [
+const enlacesPublicos = [
   { href: "/novedades", label: "Novedades" },
   { href: "/galeria", label: "Galería" },
   { href: "/canal", label: "Canal" },
   { href: "/sobre-nosotros", label: "Sobre nosotros" },
-  { href: "/admin", label: "Login" },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const contactoActivo = pathname.startsWith("/contacto");
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [etiquetaAcceso, setEtiquetaAcceso] = useState("Acceso");
+
+  useEffect(() => onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      setEtiquetaAcceso("Iniciar sesión");
+      return;
+    }
+    setEtiquetaAcceso(esEmailAdmin(user.email) ? "Panel" : "Mi cuenta");
+  }), []);
+
+  const enlaces = [...enlacesPublicos, { href: "/admin", label: etiquetaAcceso }];
 
   return (
     <header className="school-header sticky top-0 z-40 border-b-2 bg-surface/90 backdrop-blur">

@@ -1,5 +1,7 @@
 "use client";
 
+import { Feather } from "lucide-react";
+
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
@@ -46,7 +48,8 @@ export function NovedadDetalleClient({ novedad, slug }: Props) {
 
   return (
     <main className="page-enter min-h-[60vh] bg-app">
-      <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-5 py-10 sm:px-8">
+      <div className="school-section mx-auto flex w-full max-w-4xl flex-col gap-6 px-5 py-10 sm:px-8">
+        <Feather aria-hidden="true" className="school-decoration bottom-7 right-3 size-24 text-[#7dbfc5]" strokeWidth={1} />
         <TransitionLink
           href="/novedades"
           className="w-fit rounded-full border border-brand-dark/20 px-4 py-2 text-sm font-semibold text-brand-dark transition hover:bg-brand-dark hover:text-white"
@@ -56,7 +59,7 @@ export function NovedadDetalleClient({ novedad, slug }: Props) {
 
         <article
           data-reveal
-          className="rounded-3xl border border-brand-dark/10 bg-surface p-6 shadow-[0_10px_26px_rgba(75,56,49,0.10)] sm:p-8"
+          className="school-paper rounded-3xl border border-brand-dark/10 p-6 shadow-[0_10px_26px_rgba(75,56,49,0.10)] sm:p-8"
         >
           {novedad.imagenPrincipal ? (
             <Image

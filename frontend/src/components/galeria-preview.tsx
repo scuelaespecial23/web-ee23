@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { GaleriaMiniatura } from "@/components/galeria-miniatura";
 
 import { getFotosGaleriaPublicasServer } from "@/lib/server/galeria-public";
 
@@ -28,19 +28,14 @@ export async function GaleriaPreview({ cantidad = 3 }: Props) {
   }
 
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
       {fotos.map((foto) => (
-        <article
+        <div
           key={foto.id}
-          className="surface-hover card-lift overflow-hidden rounded-2xl border border-brand-dark/10 bg-surface shadow-[0_8px_20px_rgba(75,56,49,0.08)]"
+          className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface"
         >
-          <Image src={foto.src} alt={foto.titulo} width={900} height={700} className="h-44 w-full object-cover" />
-          <div className="space-y-2 p-4">
-            <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">{foto.categoria}</p>
-            <h3 className="text-lg font-extrabold text-brand-dark">{foto.titulo}</h3>
-            <p className="text-sm text-brand-dark/80">{foto.descripcion}</p>
-          </div>
-        </article>
+          <GaleriaMiniatura foto={foto} />
+        </div>
       ))}
     </div>
   );

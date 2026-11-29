@@ -1,3 +1,4 @@
+import { Heart, MessageCircle } from "lucide-react";
 import Image from "next/image";
 
 import { ContactoForm } from "@/components/contacto-form";
@@ -18,8 +19,10 @@ export function ContactoSection({
   return (
     <section
       id={id}
-      className="rounded-3xl border border-brand-dark/10 bg-surface p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8"
+      className="school-section school-paper rounded-3xl border border-brand-dark/10 p-6 shadow-[0_12px_28px_rgba(75,56,49,0.08)] sm:p-8"
     >
+      <Heart aria-hidden="true" className="school-decoration -top-4 right-[14%] size-16 rotate-12 text-[#df8098] sm:size-20" strokeWidth={1.2} />
+      <MessageCircle aria-hidden="true" className="school-decoration bottom-6 left-1 size-20 -rotate-12 text-[#7dbfc5] sm:size-32" strokeWidth={1} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Contacto institucional</p>
@@ -37,7 +40,7 @@ export function ContactoSection({
       </div>
 
       <div className="mt-6 grid gap-5 md:gap-6 lg:grid-cols-[1fr_1.1fr]">
-        <article className="surface-hover space-y-4 rounded-2xl border border-brand-dark/10 bg-white/70 p-5">
+        <article className="school-paper surface-hover space-y-4 rounded-2xl border border-brand-dark/10 p-5">
           <div>
             <p className="text-xs font-bold tracking-[0.11em] text-brand-main uppercase">Dirección</p>
             <p className="mt-1 text-sm text-brand-dark/85">{contactoInstitucional.direccion}</p>
@@ -111,7 +114,7 @@ export function ContactoSection({
           <ContactoForm />
         </div>
 
-        <article className="surface-hover flex items-center justify-center rounded-2xl border border-brand-dark/10 bg-[linear-gradient(160deg,rgba(197,228,231,0.26),rgba(255,255,255,0.75))] p-6">
+        <article className="school-paper surface-hover flex items-center justify-center rounded-2xl border border-brand-dark/10 p-6">
           <div className="flex h-full w-full flex-col items-center justify-start gap-4">
             <h2 className="text-sm font-semibold text-brand-dark/90 text-center">
               Comunidad educativa, inclusión y acompañamiento territorial.

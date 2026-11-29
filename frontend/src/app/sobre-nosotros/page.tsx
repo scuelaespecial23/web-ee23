@@ -1,3 +1,4 @@
+import { Flower2, Sprout } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 
@@ -13,9 +14,11 @@ export const metadata: Metadata = {
 export default function SobreNosotrosPage() {
   return (
     <main className="page-enter bg-app px-5 py-10 sm:px-8">
-      <div className="mx-auto max-w-6xl space-y-8">
+      <div className="school-section mx-auto max-w-6xl space-y-8">
+        <Flower2 aria-hidden="true" className="school-decoration -top-5 left-[36%] size-24 rotate-12 text-[#ed9fbd] sm:size-36" strokeWidth={1} />
+        <Sprout aria-hidden="true" className="school-decoration bottom-2 right-0 size-20 -rotate-12 text-[#7dbfc5]" strokeWidth={1.2} />
         <div data-reveal>
-          <section className="surface-hover grid gap-6 rounded-3xl border border-brand-dark/10 bg-surface p-6 sm:grid-cols-2 sm:p-8">
+          <section className="school-paper surface-hover grid gap-6 rounded-3xl border border-brand-dark/10 p-6 sm:grid-cols-2 sm:p-8">
             <div className="space-y-4">
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Sobre nosotros</p>
               <h1 className="text-3xl font-black text-brand-dark sm:text-4xl">
@@ -41,21 +44,21 @@ export default function SobreNosotrosPage() {
         </div>
 
         <section data-reveal className="grid gap-5 md:grid-cols-3">
-          <article className="surface-hover rounded-2xl border border-brand-dark/10 bg-surface p-5">
+          <article className="school-paper surface-hover rounded-2xl border border-brand-dark/10 p-5">
             <h2 className="text-lg font-extrabold text-brand-dark">Misión</h2>
             <p className="mt-2 text-sm leading-relaxed text-brand-dark/80">
               Garantizar el derecho a aprender con propuestas pedagógicas adaptadas y acompañamiento
               personalizado para cada estudiante.
             </p>
           </article>
-          <article className="surface-hover rounded-2xl border border-brand-dark/10 bg-surface p-5">
+          <article className="school-paper surface-hover rounded-2xl border border-brand-dark/10 p-5">
             <h2 className="text-lg font-extrabold text-brand-dark">Visión</h2>
             <p className="mt-2 text-sm leading-relaxed text-brand-dark/80">
               Construir una escuela abierta a la comunidad, con puentes hacia otros espacios educativos,
               sociales y de formación para la vida adulta.
             </p>
           </article>
-          <article className="surface-hover rounded-2xl border border-brand-dark/10 bg-surface p-5">
+          <article className="school-paper surface-hover rounded-2xl border border-brand-dark/10 p-5">
             <h2 className="text-lg font-extrabold text-brand-dark">Valores</h2>
             <p className="mt-2 text-sm leading-relaxed text-brand-dark/80">
               Respeto por la diversidad, trabajo en equipo, escucha activa de las familias y compromiso con
@@ -65,7 +68,7 @@ export default function SobreNosotrosPage() {
         </section>
 
         <div data-reveal>
-          <section className="surface-hover rounded-3xl border border-brand-dark/10 bg-surface p-6 sm:p-8">
+          <section className="school-paper surface-hover rounded-3xl border border-brand-dark/10 p-6 sm:p-8">
             <h2 className="text-2xl font-black text-brand-dark">Nuestro enfoque de trabajo</h2>
             <ul className="mt-4 grid gap-3 text-sm text-brand-dark/85 sm:grid-cols-2">
               <li className="surface-hover rounded-xl border border-brand-dark/10 bg-white/70 p-3">

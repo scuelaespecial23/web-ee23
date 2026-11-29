@@ -74,7 +74,7 @@ export default function Home() {
             </div>
           </section>
           <div className="hidden md:absolute md:inset-x-0 md:-bottom-24 md:z-10 md:block md:px-6">
-            <div className="grid gap-5 rounded-[1.75rem] border border-brand-dark/10 bg-surface px-6 py-6 text-brand-dark shadow-[0_14px_30px_rgba(75,56,49,0.10)] sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+            <div className="grid gap-5 rounded-[1.75rem] border border-brand-dark/10 bg-surface/95 px-6 py-6 text-brand-dark shadow-[0_14px_30px_rgba(75,56,49,0.10)] sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
               {[
                 {
                   titulo: "Inclusión y respeto",
@@ -108,6 +108,7 @@ export default function Home() {
           className="school-section home-intro overflow-hidden rounded-[2rem] border border-brand-dark/10 p-7 sm:p-10 md:mt-24 lg:p-12"
         >
           <Flower2 aria-hidden="true" className="school-decoration -right-5 -top-5 h-28 w-28 rotate-12 text-[#ed9fbd] sm:h-36 sm:w-36" strokeWidth={1.2} />
+          <Flower2 aria-hidden="true" className="school-decoration -bottom-4 left-[45%] size-16 -rotate-12 text-[#7dbfc5]" strokeWidth={1} />
           <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
             <div className="max-w-xl space-y-5">
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Sobre nosotros</p>
@@ -154,7 +155,7 @@ export default function Home() {
         </section>
 
         <section data-reveal className="school-section space-y-4">
-          <Star aria-hidden="true" className="school-decoration -right-1 -top-10 h-10 w-10 rotate-12 text-[#dc9a25] sm:h-14 sm:w-14" strokeWidth={1.3} />
+          <Star aria-hidden="true" className="school-decoration -top-6 left-[60%] size-12 rotate-12 fill-current/20 text-[#dc9a25] sm:size-20" strokeWidth={1.2} />
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">
@@ -174,7 +175,7 @@ export default function Home() {
         </section>
 
         <section data-reveal className="school-section space-y-4">
-          <Sparkles aria-hidden="true" className="school-decoration right-2 -top-10 h-10 w-10 text-[#8d9fdb] sm:h-14 sm:w-14" strokeWidth={1.3} />
+          <Sparkles aria-hidden="true" className="school-decoration -bottom-5 right-[8%] size-24 -rotate-6 text-[#8d9fdb] sm:size-36" strokeWidth={1} />
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">
@@ -198,8 +199,8 @@ export default function Home() {
           data-reveal
           className="school-section space-y-4"
         >
-          <Heart aria-hidden="true" className="school-decoration -right-2 -top-8 h-14 w-14 rotate-12 text-[#df8098]" strokeWidth={1.3} />
-          <div className="grid gap-8 rounded-[2rem] border border-brand-dark/10 bg-surface p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr]">
+          <Heart aria-hidden="true" className="school-decoration -top-4 left-[38%] size-20 rotate-12 text-[#df8098] sm:size-28" strokeWidth={1.2} />
+          <div className="school-paper grid gap-8 rounded-[2rem] border border-brand-dark/10 p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr]">
             <div className="space-y-4">
               <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Contacto</p>
               <h2 className="text-2xl font-black text-brand-dark sm:text-3xl">Canales directos de la escuela</h2>
@@ -252,13 +253,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="alcance" data-reveal className="space-y-4">
+        <section id="alcance" data-reveal className="school-section space-y-4">
+          <svg aria-hidden="true" viewBox="0 0 300 150" className="school-decoration bottom-0 right-0 w-3/4 max-w-xl text-[#559ca5]" fill="none">
+            <path d="M12 96 Q45 55 64 70 T114 88 Q145 85 158 48 T212 40 Q236 74 257 58 T291 24 M114 88 Q148 136 190 122" stroke="currentColor" strokeWidth="2" strokeDasharray="3 4" strokeLinecap="round" />
+            <g fill="currentColor">
+              <circle cx="12" cy="96" r="4" /><circle cx="64" cy="70" r="4" />
+              <circle cx="114" cy="88" r="8" /><circle cx="158" cy="48" r="4" />
+              <circle cx="212" cy="40" r="4" /><circle cx="257" cy="58" r="4" />
+              <circle cx="291" cy="24" r="4" /><circle cx="190" cy="122" r="4" />
+            </g>
+          </svg>
           <div className="border-l-4 border-brand-main/40 pl-5 sm:pl-7">
             <p className="text-xs font-bold tracking-[0.13em] text-brand-main uppercase">Alcance territorial</p>
             <h2 className="mt-2 text-2xl font-black text-brand-dark sm:text-3xl">Región Sur y localidades acompañadas</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-brand-dark/80 sm:text-base">
-              La escuela sostiene propuestas pedagógicas y comunitarias en Jacobacci y parajes de la región,
-              en articulación con familias e instituciones locales.
+              Desde su sede en Ingeniero Jacobacci, la escuela acompaña a estudiantes de la Región Sur
+              y trabaja junto a sus familias e instituciones locales.
             </p>
           </div>
 
@@ -266,9 +276,11 @@ export default function Home() {
             {localidades.map((localidad) => (
               <article
                 key={localidad}
-                className="rounded-2xl border border-brand-dark/10 bg-surface/80 px-5 py-4"
+                 className="school-paper rounded-2xl border border-brand-dark/10 px-5 py-4"
               >
-                <p className="text-[11px] font-bold tracking-[0.13em] text-brand-main uppercase">Localidad</p>
+                <p className="text-[11px] font-bold tracking-[0.13em] text-brand-main uppercase">
+                  {localidad === "Ingeniero Jacobacci" ? "Sede de la escuela" : "Localidad"}
+                </p>
                 <h3 className="mt-2 text-lg font-extrabold text-brand-dark">{localidad}</h3>
               </article>
             ))}

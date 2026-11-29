@@ -25,7 +25,7 @@ export async function NovedadesPreview({ cantidad = 3, headingLevel = "h3" }: Pr
 
   if (!novedades.length) {
     return (
-      <div className="rounded-2xl border border-brand-dark/10 bg-surface p-4 text-sm text-brand-dark/80">
+      <div className="school-paper rounded-2xl border border-brand-dark/10 p-4 text-sm text-brand-dark/80">
         Aun no hay novedades publicadas.
       </div>
     );
